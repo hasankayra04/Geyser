@@ -62,7 +62,7 @@ dependencies {
     }
     // Needed for signaling
     implementation(libs.netty.codec.http)
-    // WebRTC lib, with natives for linux x86_64/aarch64, windows x86_64 and macos x86_64/arm64
+    // WebRTC lib, with natives for linux and windows x86_64/aarch64 and macos x86_64/arm64; others are downloaded, see LibDataChannelLoader
     implementation(libs.libdatachannel)
     // Host-owned DTLS certificates and the inbuilt signaling identity
     implementation(libs.bouncycastle.pkix)
@@ -235,6 +235,7 @@ sourceSets {
                 property("branch", gitBranch)
                 property("commit", gitCommitName)
                 property("repository", gitRepositoryUrl)
+                property("libdatachannelVersion", libs.versions.libdatachannel)
                 property("devVersion", gitRepositoryIsDev.map { it.toString() })
             }
         }

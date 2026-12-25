@@ -207,8 +207,8 @@ public final class NetherNetServer implements EventRegistrar {
         }
 
         try {
-            // Picks this platform's WebRTC library out of the ones bundled for every platform
-            LibDataChannelArchDetect.initialize();
+            // Downloads the WebRTC library if none is bundled for this platform
+            LibDataChannelLoader.load(geyser.getBootstrap().getConfigFolder().resolve("cache").resolve("libdatachannel"), logger());
         } catch (LinkageError e) {
             logger().error("NetherNet will not start! Could not load its WebRTC native library on " + System.getProperty("os.name")
                 + " (" + System.getProperty("os.arch") + "): " + e.getMessage() + ". This usually means a system library it depends on "
